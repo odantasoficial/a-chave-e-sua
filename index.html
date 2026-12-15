@@ -640,11 +640,11 @@ const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const FSMSG='A tela cheia foi bloqueada aqui. Abra o link da apresentação direto no navegador (fora do claude.ai) e toque de novo.';
 async function enterFs(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f)return false;
  try{const p=f.call(d);if(p&&p.then)await p;try{await screen.orientation.lock('landscape')}catch(e){}return true}catch(e){return false}}
-function fs(){if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else enterFs().then(ok=>{if(!ok)toast(FSMSG)})}
+function fs(){if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else enterFs()}
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>setTimeout(fit,150)));
 let started=false;
 function boot(){if(started)return;started=true;$('#go').classList.add('off');show(0,0)}
-$('#goFs').onclick=()=>{enterFs().then(ok=>{boot();if(!ok)setTimeout(()=>toast(FSMSG),600)})};
+$('#goFs').onclick=()=>{enterFs().then(boot)};
 $('#goNo').onclick=boot;
 if(/iPhone|iPod/.test(navigator.userAgent))$('#goNote').textContent='No iPhone o Safari não libera tela cheia total. Para esconder as barras, use Compartilhar > Adicionar à Tela de Início e abra pelo ícone.';
 $('#bFs').onclick=fs;$('#bNext').onclick=e=>{e.currentTarget.blur();next()};$('#bPrev').onclick=e=>{e.currentTarget.blur();prev()};

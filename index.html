@@ -186,10 +186,11 @@ body.idle #ui{opacity:0}
 .fr.hl b{color:var(--or2)}
 #fPill{margin-top:20px;min-height:44px}
 /* S6 */
-.cp{position:absolute;left:0;top:0;width:170px;height:60px;border-radius:30px;background:#26272c;border:1.5px solid #3b3c42;display:flex;align-items:center;gap:10px;padding:0 14px 0 8px;transition:transform .9s var(--ease),background .6s,border-color .6s;transition-delay:var(--cd,0s)}
+.cp{position:absolute;left:0;top:0;width:176px;height:60px;border-radius:30px;background:#26272c;border:1.5px solid #3b3c42;display:flex;align-items:center;gap:10px;padding:0 14px 0 8px;transition:transform .9s var(--ease),background .6s,border-color .6s;transition-delay:var(--cd,0s)}
 .cp .a{width:42px;height:42px;border-radius:50%;background:#3a3b42;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;transition:.6s}
 .cp b{display:block;font-size:17px;font-weight:700;line-height:1.1}
-.cp small{display:block;font-size:13.5px;color:var(--mut);font-weight:500;white-space:nowrap}
+.cp small{display:block;font-size:13px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp>div:last-child{min-width:0;flex:1}
 .cp small{opacity:0;max-height:0;transition:.5s}
 .cp.sorted small{opacity:1;max-height:20px}
 .cp.red{border-color:var(--red);background:rgba(255,69,58,.14)}.cp.red .a{background:var(--red)}
@@ -591,17 +592,18 @@ function quizInit(){qi=0;ans=[];$('#qres').classList.remove('on');ficha();render
 H[4]=()=>quizInit();
 
 /* S6 */
-const PP=[['Ana','red','compra em 3 meses'],['Lucas','blu','só pesquisando'],['Carla','yel','sem entrada'],['Bruno','red','tem entrada e FGTS'],['Davi','blu','daqui a 1 ano'],['Elaine','yel','dúvida no FGTS'],
-['Fábio','red','quer visitar'],['Gisele','yel','renda a conferir'],['Heitor','blu','sem pressa'],['Iara','red','entrada pronta'],['João','yel','quer entender'],['Kelly','blu','ainda juntando'],
-['Léo','yel','não sabe o valor'],['Marta','red','FGTS liberado'],['Nando','blu','avaliando bairro'],['Olga','yel','documentos?'],['Paulo','blu','compra em +6 meses'],['Rita','yel','precisa de guia']];
+const PP=[['Ana','red','em até 3 meses'],['Lucas','blu','só pesquisando'],['Carla','yel','sem entrada'],['Bruno','red','entrada + FGTS'],['Davi','blu','daqui a 1 ano'],['Elaine','yel','dúvida no FGTS'],
+['Fábio','red','quer visitar'],['Gisele','yel','conferir renda'],['Heitor','blu','sem pressa'],['Iara','red','entrada pronta'],['João','yel','quer entender'],['Kelly','blu','ainda juntando'],
+['Léo','yel','dúvida: valor'],['Marta','red','FGTS liberado'],['Nando','blu','vendo bairros'],['Olga','yel','documentos?'],['Paulo','blu','+ de 6 meses'],['Rita','yel','quer guia']];
 const slot={red:0,yel:0,blu:0},bi={red:0,yel:1,blu:2};
 const pool=PP.map((p,i)=>{const e=document.createElement('div');e.className='cp';e.innerHTML=`<div class="a">${p[0][0]}</div><div><b>${p[0]}</b><small>${p[2]}</small></div>`;slides[5].appendChild(e);return e});
 function place(st){const cnt={red:0,yel:0,blu:0};
  PP.forEach((p,i)=>{const e=pool[i];e.style.setProperty('--cd',st>=1?(i*.14)+'s':'0s');
-  if(st<1){e.style.transform=`translate(${147+(i%9)*182}px,${215+Math.floor(i/9)*74}px)`;e.className='cp'}
-  else{const k=cnt[p[1]]++;e.style.transform=`translate(${80+bi[p[1]]*600+13+(k%3)*182}px,${540+Math.floor(k/3)*74}px)`;e.className='cp sorted '+p[1]}});
- ['red','yel','blu'].forEach((k,j)=>{const el=$('#c'+j);if(st<1){el.textContent='0';return}el.textContent='0';const tot=cnt[k];
-  for(let n=1;n<=tot;n++)T(()=>{el.textContent=n},n*(18*.14*1000/ (tot||1))*1+700)})}
+  if(st<1){e.style.transform=`translate(${114+(i%9)*188}px,${215+Math.floor(i/9)*74}px)`;e.className='cp'}
+  else{const k=cnt[p[1]]++;e.style.transform=`translate(${80+bi[p[1]]*600+10+(k%3)*182}px,${540+Math.floor(k/3)*74}px)`;e.className='cp sorted '+p[1]}});
+ ['red','yel','blu'].forEach((k,j)=>{const el=$('#c'+j),tot=cnt[k];if(st<1){el.textContent='0';return}
+  if(st>=2){el.textContent=tot;return}
+  el.textContent='0';for(let n=1;n<=tot;n++)T(()=>{el.textContent=n},700+n*(2300/tot))})}
 H[5]=place;
 
 /* S7 chat */
